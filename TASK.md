@@ -8,6 +8,9 @@ Dokumen ini berisi instruksi ujian teknis untuk **DevOps Engineer**. Tugas Anda 
 
 Stack aplikasi ini terdiri dari 3 komponen utama yang berjalan dalam 4 kontainer:
 
+```
+Architecture:
+```
 [ Browser / Client ]
 │ (Port 80)
 ▼
