@@ -21,6 +21,7 @@ Architecture:
 └───┬───┘
 ▼
 [ Redis ] ────── (In-Memory Database / Cache)
+```
 
 1. **Nginx:** Menerima *traffic* publik di Port 80 dan meneruskan/membagi beban *request* (*load balancing*) ke service `web1` dan `web2`.
 2. **Node.js Web App (`web1` & `web2`):** Dua instans aplikasi web Node.js yang memproses *request* dan terhubung ke database Redis.
