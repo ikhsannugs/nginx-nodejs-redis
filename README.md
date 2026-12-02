@@ -13,35 +13,21 @@ Project structure:
     ├── package.json
     └── server.js
 
-2 directories, 7 files
-
 
 ```
-[_compose.yaml_](compose.yaml)
+Architecture:
 ```
-redis:
-    image: redis:alpine
-    ports:
-      - '6379:6379'
-  web1:
-    restart: on-failure
-    build: ./web
-    hostname: web1
-    ports:
-      - '81:5000'
-  web2:
-    restart: on-failure
-    build: ./web
-    hostname: web2
-    ports:
-      - '82:5000'
-  nginx:
-    build: ./nginx
-    ports:
-    - '80:80'
-    depends_on:
-    - web1
-    - web2
+[ Browser / Client ]
+│ (Port 80)
+▼
+[ Nginx ]  ────── (Reverse Proxy / Load Balancer)
+┌───┴───┐
+▼       ▼
+[web1]   [web2]  ─── (Node.js Express App)
+└───┬───┘
+▼
+[ Redis ] ────── (In-Memory Database / Cache)
+
 ```
 The compose file defines an application with four services `redis`, `nginx`, `web1` and `web2`.
 When deploying the application, docker compose maps port 80 of the nginx service container to port 80 of the host as specified in the file.
