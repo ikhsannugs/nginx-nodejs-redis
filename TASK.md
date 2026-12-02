@@ -10,7 +10,6 @@ Stack aplikasi ini terdiri dari 3 komponen utama yang berjalan dalam 4 kontainer
 
 ```
 Architecture:
-```
 [ Browser / Client ]
 │ (Port 80)
 ▼
