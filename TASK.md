@@ -1,3 +1,24 @@
+# DevOps Technical Test: Docker & Docker Compose Setup
+
+Dokumen ini berisi instruksi ujian teknis untuk **DevOps Engineer**. Tugas Anda adalah membuat konfigurasi kontainerisasi dari awal (*from scratch*) berupa **`web/Dockerfile`**, **`nginx/Dockerfile`**, dan **`docker-compose.yml`** untuk menjalankan seluruh stack aplikasi **Nginx + Node.js + Redis**.
+
+---
+
+## 1. Arsitektur Aplikasi
+
+Stack aplikasi ini terdiri dari 3 komponen utama yang berjalan dalam 4 kontainer:
+
+[ Browser / Client ]
+│ (Port 80)
+▼
+[ Nginx ]  ────── (Reverse Proxy / Load Balancer)
+┌───┴───┐
+▼       ▼
+[web1]   [web2]  ─── (Node.js Express App)
+└───┬───┘
+▼
+[ Redis ] ────── (In-Memory Database / Cache)
+
 1. **Nginx:** Menerima *traffic* publik di Port 80 dan meneruskan/membagi beban *request* (*load balancing*) ke service `web1` dan `web2`.
 2. **Node.js Web App (`web1` & `web2`):** Dua instans aplikasi web Node.js yang memproses *request* dan terhubung ke database Redis.
 3. **Redis:** Database *in-memory* backend tempat aplikasi membaca dan menyimpan data.
